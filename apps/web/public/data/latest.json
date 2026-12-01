@@ -1,9 +1,9 @@
 {
-  "asOf": "2026-11-27",
-  "block": 226922002,
-  "snapshotSha256": "fe5d7d5701c24bfca639cf8b404a7e041c7e3b1adbb3b2d13dab5224b65c81d6",
-  "resultsSha256": "2fe09383ce9c658df4f590876ff7c3a361d01c20cca906728a62a442ff0dd611",
+  "asOf": "2026-11-28",
+  "block": 227122428,
+  "snapshotSha256": "cd2da869e38925a0b28c161f9b2eada884c2136d2d1279f9295054d324b77b67",
+  "resultsSha256": "9120c7d1bbd80cf49719900892fb02be16c0a84958921f91e26cdf0b0e0406cd",
   "verdict": "HOLDS",
-  "snapshot": "snapshots/2026-11-27/snapshot.json",
-  "results": "snapshots/2026-11-27/results.json"
+  "snapshot": "snapshots/2026-11-28/snapshot.json",
+  "results": "snapshots/2026-11-28/results.json"
 }
