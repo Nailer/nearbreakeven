@@ -28,7 +28,7 @@
 
 Since the July 2024 peak, NEAR's daily active accounts fell **96.8%** and transactions **91.9%**. The usual scoreboard says NEAR is dying. Over the same stretch, NEAR Intents (the layer that settles swaps between chains) became NEAR's main source of revenue, and NEAR uses that revenue to buy NEAR back. The right scoreboard is **coverage**: how much of the dollar value of newly issued NEAR that Intents revenue pays for.
 
-| Last 30 days, data through 12 Nov 2026 | |
+| Run #0, the hackathon submission: last 30 days, data through 12 Nov 2026 (the newest run is in [THESIS.md](THESIS.md) and on the site) | |
 |---|---|
 | NEAR Intents revenue kept by NEAR | **$1.84M** (4.87 bps of $3.77B volume) |
 | Gas paid on the whole NEAR L1 | **$131.5K**, 13.97× less |
@@ -51,13 +51,13 @@ Every number above is produced by `pnpm thesis` from three free public sources. 
 
 | Do this | You should see |
 |---|---|
-| Open **https://nearbreakeven.vercel.app** | The verdict, the coverage tape (15.7%) and a live card reading run #0 from `ledger.nearbreakeven.testnet` |
+| Open **https://nearbreakeven.vercel.app** | The verdict, the coverage tape (15.7%) and a live card reading the newest run from `ledger.nearbreakeven.testnet` |
 | Go to **Re-run and verify**, press **Start the re-run** | In about 5 s your browser hashes the pinned data file, recomputes every number and shows **Same numbers, to the last byte** (both hashes match the ones on NEAR). Then it asks NearBlocks, DefiLlama and NEAR's archival RPC again and lists any value they revised since (for run #0: five DefiLlama values from 8 to 12 Nov; verdict unchanged) |
 | (Optional) connect a testnet wallet and press **Record my re-run on NEAR** | A transaction to `attest`; the contract stores `results_matches: true` under your account, and the live feed shows it |
-| `git clone https://github.com/Nailer/nearbreakeven && cd nearbreakeven && pnpm install && pnpm verify` | The CLI reads run #0 from NEAR, prints `MATCH` for the data hash and the results hash (exit code 0), then re-fetches every source at the pinned block and lists what the sources revised since, with the verdict on today's data |
+| `git clone https://github.com/Nailer/nearbreakeven && cd nearbreakeven && pnpm install && pnpm verify` | The CLI reads the newest run from NEAR, prints `MATCH` for the data hash and the results hash (exit code 0), then re-fetches every source at the pinned block and lists what the sources revised since, with the verdict on today's data |
 | `pnpm thesis` | Rebuilds every number from raw data for the newest settled day (3 days back), rewrites `THESIS.md`, prints the four tests and the verdict |
 | Open **https://nearbreakeven.vercel.app/for-near** | What each lever is worth to NEAR (per \$1M swapped, per \$100M a day of volume, per basis point), who uses the tracker, and how it pays for itself |
-| `pnpm test` and `cd contract && cargo test` | 36 TypeScript tests and 11 contract tests pass, including one that reproduces anchored run #0 byte for byte |
+| `pnpm test` and `cd contract && cargo test` | 53 TypeScript tests and 11 contract tests pass, including one that reproduces anchored run #0 byte for byte |
 
 No account, API key or wallet is needed for any step except the optional attestation.
 
@@ -218,11 +218,11 @@ near contract call-function as-read-only ledger.nearbreakeven.testnet latest_run
 
 | | Status |
 |---|---|
-| Data | Real mainnet data from NearBlocks, DefiLlama and NEAR's archival RPC, through 12 Nov 2026 |
-| Ledger contract | Deployed on NEAR **testnet** at `ledger.nearbreakeven.testnet` ([code](contract/src/lib.rs)); run #0 anchored. Code upgraded once, on 13 Nov 2026, to refund deposits above 0.01 NEAR ([transaction](https://testnet.nearblocks.io/txns/5aPe4rf55FmLbA11n7AKJT5ar8GjSt83XdeLkJ1bUWXs)); the stored runs and attestations were kept. Who can upgrade it, and how a mainnet ledger would lock that: [SECURITY.md](docs/SECURITY.md) |
+| Data | Real mainnet data from NearBlocks, DefiLlama and NEAR's archival RPC: through 12 Nov 2026 in run #0, and through three days ago in the newest daily run |
+| Ledger contract | Deployed on NEAR **testnet** at `ledger.nearbreakeven.testnet` ([code](contract/src/lib.rs)); run #0 anchored on 13 Nov 2026 and a new run every day since. Code upgraded once, on 13 Nov 2026, to refund deposits above 0.01 NEAR ([transaction](https://testnet.nearblocks.io/txns/5aPe4rf55FmLbA11n7AKJT5ar8GjSt83XdeLkJ1bUWXs)); the stored runs and attestations were kept. Who can upgrade it, and how a mainnet ledger would lock that: [SECURITY.md](docs/SECURITY.md) |
 | Re-runs | Two re-runs of run #0 recorded on chain, both `results_matches: true`: one from the command line (`rerun.nearbreakeven.testnet`) and one from a real Meteor wallet in the browser (`itup.testnet`, [transaction](https://testnet.nearblocks.io/txns/2guJAijVEZ3Hgn83R6gM8sEdM74kPvR5Zzk6CP7aKpYB)) |
 | Live site | https://nearbreakeven.vercel.app, fully static: the browser does all the work, there is no backend to trust |
-| Daily runs | A GitHub Action rebuilds the thesis every day for the newest settled day, anchors the new run and commits the data, using the publisher's testnet key from the `NEAR_KEYS` repository secret; the site reads the newest committed run. Because of the 3-day settle rule, the first daily anchor after run #0 lands on 16 Nov 2026 (data through 13 Nov) |
+| Daily runs | A GitHub Action rebuilds the thesis every day for the newest settled day, anchors the new run and commits the data, using the publisher's testnet key from the `NEAR_KEYS` repository secret; the site reads the newest committed run. Because of the 3-day settle rule, the first daily anchor after run #0 landed on 16 Nov 2026 (data through 13 Nov). Since 22 Nov 2026, when NearBlocks switched API v1 off, each run takes its history from the previous run's file (checked against its hash on NEAR) and only the new days from NearBlocks API v3 ([docs/SOURCES-V3.md](docs/SOURCES-V3.md)) |
 | Mainnet | The ledger runs on testnet (hackathon rule Q-010 allows it). The data it describes is mainnet |
 
 ### Limits we state up front
