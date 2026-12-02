@@ -14,7 +14,7 @@ import {
 import { useEffect, useState } from "react";
 import { Hash, useToast, VerdictMark } from "../components/parts";
 import { LedgerFeed } from "../components/LedgerFeed";
-import { type Latest, loadPinnedSnapshot, loadSnapshotFor, pct } from "../lib/data";
+import { type Latest, loadSnapshotFor, pct } from "../lib/data";
 import { WALLETS } from "../lib/wallets";
 
 /** The wallet libraries are large; load them only on this page, when needed. */
@@ -77,13 +77,15 @@ export function Verify({ latest }: { latest: Latest }) {
     let i = 0;
     try {
       set(0, { state: "doing" });
-      const chainRun = await viewLedger<ChainRun | null>("latest_run");
+      // The newest run whose file is published: the daily job anchors a run a few seconds before it commits the file.
+      const runs = await viewLedger<ChainRun[]>("list_runs", { limit: 2 });
+      const chainRun = runs.find((r) => r.as_of <= latest.asOf) ?? runs[0] ?? null;
       if (!chainRun) throw new Error("No run is anchored on the ledger yet.");
       set(0, { state: "done", detail: `Run #${chainRun.id}, data through ${chainRun.as_of}, mainnet block ${chainRun.source_block.toLocaleString("en-US")}` });
 
       i = 1;
       set(1, { state: "doing", detail: "Downloading the exact file the run was computed from" });
-      const pinned = await loadPinnedSnapshot(chainRun.as_of === latest.asOf ? latest : { ...latest, snapshot: `snapshots/${chainRun.as_of}/snapshot.json` });
+      const pinned = await loadSnapshotFor(chainRun.as_of);
       i = 2;
       set(2, { state: "doing" });
       const results = await computeResults(pinned);

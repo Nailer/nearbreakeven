@@ -40,7 +40,22 @@ const mark = (ok: boolean) => (ok ? "MATCH" : "DIFFERENT");
 
 const readSnapshot = async (asOf: string) => JSON.parse(readFileSync(join(root, "data", "snapshots", asOf, "snapshot.json"), "utf8")) as Snapshot;
 
-const run = runArg === undefined ? await viewLedger<ChainRun | null>("latest_run") : await viewLedger<ChainRun | null>("get_run", { run_id: Number(runArg) });
+const fileOf = (r: ChainRun) => join(root, "data", "snapshots", r.as_of, "snapshot.json");
+
+/**
+ * The newest anchored run whose pinned file is in this checkout. The daily job anchors a run a few seconds
+ * before it commits the run's file, so a checkout made in between has the run on NEAR but not its file yet.
+ */
+async function latestVerifiable(): Promise<ChainRun | null> {
+  const runs = await viewLedger<ChainRun[]>("list_runs", { limit: 10 });
+  const run = runs.find((r) => existsSync(fileOf(r))) ?? null;
+  if (run && runs[0] && run.id !== runs[0].id) {
+    console.log(`note: run #${runs[0].id} (${runs[0].as_of}) is on NEAR but its file is not in this checkout yet; verifying run #${run.id}. Pull again to verify #${runs[0].id}.\n`);
+  }
+  return run;
+}
+
+const run = runArg === undefined ? await latestVerifiable() : await viewLedger<ChainRun | null>("get_run", { run_id: Number(runArg) });
 if (!run) throw new Error("no run on the ledger yet");
 console.log(`run #${run.id}  as of ${run.as_of}  verdict ${run.verdict}  (${LEDGER_CONTRACT})`);
 console.log(`anchored  data     ${run.snapshot_sha256}\n          results  ${run.results_sha256}\n`);
