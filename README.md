@@ -20,6 +20,8 @@
   <img src="brand/nearbreakeven-banner-1200x630.png" alt="NEAR Intents now pays for 15.7% of every new NEAR" width="760" />
 </p>
 
+> **What was submitted.** The hackathon submission is commit [`7dc42fe`](https://github.com/Nailer/nearbreakeven/tree/hackathon-submission), tagged [`hackathon-submission`](https://github.com/Nailer/nearbreakeven/tree/hackathon-submission) (13 Nov 2026). Since then `main` has two kinds of commits: the daily job's data commits (`Daily run: …`), which is the product working as built, and the changes NearBlocks forced when it switched its API v1 off on 22 Nov 2026 ([CHANGELOG](CHANGELOG.md), [docs/SOURCES-V3.md](docs/SOURCES-V3.md)). [Compare the two](https://github.com/Nailer/nearbreakeven/compare/hackathon-submission...main).
+
 ---
 
 ## The thesis in one minute
