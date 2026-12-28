@@ -1,9 +1,9 @@
 {
-  "asOf": "2026-12-24",
-  "block": 230914550,
-  "snapshotSha256": "5d9507772daebcd75403fe0fb8eecee75196e10cadcc6ca20edcf2729711c4f9",
-  "resultsSha256": "1194a54ef7ae1e40f676d582528e015f6967596db06eebbbf288a234cf2ff70f",
+  "asOf": "2026-12-25",
+  "block": 231069006,
+  "snapshotSha256": "96f0e2b64fafe12b46a6a8d8a8c777436b25f9bcbf163cb39bfdbcaa3130db69",
+  "resultsSha256": "bf48428e9e5bf91eb2ead529540a0b916a927b1ff42e33e00e98f6aff0ca88df",
   "verdict": "UNDER PRESSURE",
-  "snapshot": "snapshots/2026-12-24/snapshot.json",
-  "results": "snapshots/2026-12-24/results.json"
+  "snapshot": "snapshots/2026-12-25/snapshot.json",
+  "results": "snapshots/2026-12-25/results.json"
 }
